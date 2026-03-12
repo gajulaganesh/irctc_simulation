@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h2>Add Train</h2>
+
+<input id="name" placeholder="Train Name"><br><br>
+<input id="source" placeholder="Source"><br><br>
+<input id="destination" placeholder="Destination"><br><br>
+<input id="date" placeholder="Travel Date"><br><br>
+<input id="seats" placeholder="Total Seats"><br><br>
+
+<button onclick="addTrain()">Add Train</button>
+
+<script>
+
+function addTrain(){
+
+let train={
+
+trainName:name.value,
+source:source.value,
+destination:destination.value,
+travelDate:date.value,
+totalSeats:seats.value
+
+}
+
+fetch("http://localhost:8080/admin/addTrain",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify(train)
+
+})
+.then(res=>res.json())
+.then(data=>{
+
+alert("Train Added")
+
+})
+
+}
+
+</script>
+
+</body>
+</html>

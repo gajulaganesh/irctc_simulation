@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Signup</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h2>User Signup</h2>
+
+<input id="username" placeholder="Username"><br><br>
+<input id="email" placeholder="Email"><br><br>
+<input id="password" type="password" placeholder="Password"><br><br>
+
+<button onclick="signup()">Signup</button>
+
+<script>
+
+function signup(){
+
+fetch("http://localhost:8080/user/signup",{
+
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({
+
+username:document.getElementById("username").value,
+email:document.getElementById("email").value,
+password:document.getElementById("password").value
+
+})
+
+})
+.then(res=>res.json())
+.then(data=>{
+
+alert("Signup Successful")
+window.location="login.html"
+
+})
+
+}
+
+</script>
+
+</body>
+</html>

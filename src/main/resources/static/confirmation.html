@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Confirmation</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h2>Booking Confirmed</h2>
+
+<div id="details"></div>
+
+<button onclick="cancel()">Cancel Ticket</button>
+
+<script>
+
+let booking=JSON.parse(localStorage.getItem("booking"))
+
+document.getElementById("details").innerHTML=
+
+"Booking ID: "+booking.id+"<br>"+
+"Status: "+booking.status
+
+function cancel(){
+
+fetch("http://localhost:8080/booking/cancel/"+booking.id,{
+
+method:"POST"
+
+})
+.then(res=>res.json())
+.then(data=>{
+
+alert("Ticket Cancelled")
+
+})
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Payment</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h2>Payment</h2>
+
+<select id="paymentType">
+
+<option>UPI</option>
+<option>Debit Card</option>
+<option>Credit Card</option>
+
+</select>
+
+<br><br>
+
+<input id="cardNumber" placeholder="Card Number / UPI ID">
+
+<br><br>
+
+<button onclick="pay()">Pay</button>
+
+<script>
+
+function pay(){
+
+let user=JSON.parse(localStorage.getItem("user"))
+
+let trainId=localStorage.getItem("trainId")
+
+let booking={
+
+userId:user.id,
+trainId:trainId,
+travelClass:"Sleeper",
+quota:"General"
+
+}
+
+fetch("http://localhost:8080/booking/book",{
+
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify(booking)
+
+})
+.then(res=>res.json())
+
+.then(data=>{
+
+localStorage.setItem("booking",JSON.stringify(data))
+
+window.location="confirmation.html"
+
+})
+
+}
+
+</script>
+
+</body>
+</html>

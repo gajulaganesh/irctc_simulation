@@ -1,0 +1,107 @@
+@charset "UTF-8";
+body{
+font-family: Arial, sans-serif;
+background:#f2f2f2;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+}
+
+/* Main card */
+.container{
+background:white;
+padding:30px;
+border-radius:10px;
+width:380px;
+box-shadow:0px 5px 15px rgba(0,0,0,0.2);
+text-align:center;
+border-top:6px solid orange;
+}
+
+h2{
+color:#333;
+margin-bottom:20px;
+}
+
+/* Input fields */
+input,select{
+width:100%;
+padding:10px;
+margin:8px 0;
+border-radius:5px;
+border:1px solid gray;
+font-size:14px;
+}
+
+/* Main buttons */
+button{
+width:100%;
+padding:10px;
+background:orange;
+border:none;
+color:white;
+font-size:16px;
+border-radius:5px;
+cursor:pointer;
+margin-top:10px;
+}
+
+button:hover{
+background:#ff8c00;
+}
+
+/* Train list */
+ul{
+list-style:none;
+padding:0;
+margin-top:15px;
+}
+
+li{
+background:#eeeeee;
+padding:10px;
+margin:8px 0;
+border-radius:5px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+/* Book button */
+li button{
+width:auto;
+padding:5px 10px;
+background:green;
+font-size:14px;
+}
+
+li button:hover{
+background:#0a7d0a;
+}
+
+/* Cancel button */
+.cancel{
+background:red;
+}
+
+.cancel:hover{
+background:#b30000;
+}
+
+/* Confirmation box */
+.confirmation{
+background:#e6ffe6;
+border-left:5px solid green;
+padding:15px;
+margin-top:15px;
+}
+
+/* Error message */
+.error{
+background:#ffe6e6;
+border-left:5px solid red;
+padding:10px;
+margin-top:10px;
+}

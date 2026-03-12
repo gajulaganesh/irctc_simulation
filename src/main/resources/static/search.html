@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Search Train</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h2>Search Train</h2>
+
+<input id="source" placeholder="Source"><br><br>
+<input id="destination" placeholder="Destination"><br><br>
+<input id="date" placeholder="Travel Date"><br><br>
+
+<button onclick="search()">Search</button>
+
+<ul id="trainList"></ul>
+
+<script>
+
+function search(){
+
+let source=document.getElementById("source").value
+let destination=document.getElementById("destination").value
+let date=document.getElementById("date").value
+
+fetch(`http://localhost:8080/train/search?source=${source}&destination=${destination}&date=${date}`)
+
+.then(res=>res.json())
+
+.then(data=>{
+
+let list=document.getElementById("trainList")
+list.innerHTML=""
+
+data.forEach(train=>{
+
+let li=document.createElement("li")
+
+li.innerHTML=train.trainName+" - "+train.source+" to "+train.destination+
+` <button onclick="book(${train.id})">Book</button>`
+
+list.appendChild(li)
+
+})
+
+})
+
+}
+
+function book(trainId){
+
+localStorage.setItem("trainId",trainId)
+
+window.location="passenger.html"
+
+}
+
+</script>
+
+</body>
+</html>

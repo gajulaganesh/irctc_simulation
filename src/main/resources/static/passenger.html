@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Passenger</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h2>Add Passenger</h2>
+
+<input id="name" placeholder="Name"><br><br>
+<input id="age" placeholder="Age"><br><br>
+<input id="gender" placeholder="Gender"><br><br>
+<input id="berth" placeholder="Berth Preference"><br><br>
+
+<button onclick="savePassenger()">Save Passenger</button>
+
+<script>
+
+function savePassenger(){
+
+let passenger={
+
+name:name.value,
+age:age.value,
+gender:gender.value,
+berthPreference:berth.value
+
+}
+
+localStorage.setItem("passenger",JSON.stringify(passenger))
+
+window.location="payment.html"
+
+}
+
+</script>
+
+</body>
+</html>
